@@ -1,0 +1,115 @@
+Every version, newest first. Downloads are on the [releases page](https://github.com/dkdknight/MPFever/releases). MPFever updates itself; every player needs the same version.
+
+## 0.5.5
+
+**Fewer reloads: after a replayed build, every game gives new vehicles and buildings the same ids. Train stations no longer slow the game down without a lobby.**
+
+
+### Fixes
+
+- **Towns and vehicles drifting apart after a build, then a reload.** This was the most frequent cause of reloads in our testers' sessions of 2026-10-25 (4 reloads out of 6). Every new vehicle, building or road piece takes its id from a queue of free ids kept by the game. Replaying another player's build, for example a bus stop or a bus terminal, could leave that queue in another order on one game only. From then on, every new entity got another id there: in one session, the next vehicle bought was number 350772 on one game and 353349 on the other. Towns and vehicles then slowly went apart until the games reloaded. MPFever now keeps that queue in order, so every game gives the same ids. Measured at x4 with two games on one PC: no speed cost (x3.93 against x3.96).
+- **Reloads for nothing.** The check added in 0.5.3 that compares the ids of each build could read them at a different moment on each game when the game ran faster than x1. One session reloaded although both games were the same. That check is now only written to the log, and never triggers a reload.
+- **The frame rate fell with every module added to a train station** (issue #82), when the game ran without a lobby (MPFever.exe, then a savegame loaded from the game's own menu). MPFever kept a full copy of every build to send it to the other players, and without a lobby nobody took it. The game copies that data several times per frame. Measured on a train station of 31 modules edited 6 times: the frame rate went from 78 to 43 fps. Without a lobby, MPFever now keeps nothing. In a lobby, 0.5.3 already dropped the copies once sent: the frame rate stayed between 84 and 88 fps.
+- **Building stopped working after a session** (issue #82): back in the main menu, then a savegame loaded from the game's menu, a new build could stay waiting forever. MPFever no longer holds builds once the session is over.
+
+### Diagnostics
+
+- Two builds of another player were built two steps after their time on one game, which led to a reload. MPFever now writes in its log how the game stands when it replays a build, to find the cause if it happens again. In a later 50-minute session, all 100 replayed builds were built at their exact time.
+
+### Checked
+
+- **Desyncs:** two games on one PC with BUILDLEAD on. Each player places bus stops on town streets, builds new roads and buys vehicles, then the game runs 3 minutes at x4: in sync, and both games gave every build and every vehicle the same ids.
+- **A real session of 50 minutes** with the new id queue (our testers, 2 PCs): no crash, the queue was kept in order 470,000 times without a single failure.
+- **Train station:** the frame rate measurements above.
+- **Joining through Steam** between two Steam accounts on two PCs (new in 0.5.3, not tested at the time) works in real sessions: the host's game (23 to 29 MB of differences at each reload) was sent over 4 Steam connections in 3 to 18 s.
+
+### Known issues
+
+- **Many bus stops placed or removed in a pause, then vehicles bought:** the games can still give the new vehicles different ids, and reload a few minutes later. Replaying a bus stop does not always create exactly what the stop tool created. This is the next fix we are working on.
+- Disabling MPFever while still in a lobby, then loading a savegame, still blocks building: leave the lobby first.
+
+## 0.5.3
+
+**Towns stay in sync, games run much faster, join through Steam without opening a port, and a short connection drop no longer reloads everybody.**
+
+
+### New
+
+- **Join through Steam, with no port to open.** The host's game now listens on Steam (Steam's own peer-to-peer connections and its relays). An invitation, or « Join game » in the Steam friends list, gives the host's Steam account first and its addresses as before. MPFever tries both at once and keeps a direct connection when there is one. Through Steam, the host's game is sent over several Steam connections at once: about 6 MB/s in our test on one PC (a 35 MB game in 5 s, over 4 Steam connections). Through Steam's relays, expect less: about 1 MB/s per connection, so about 4 MB/s.
+- **A short connection drop no longer reloads the game.** When a player's connection drops for a moment (Wi-Fi, a router), the host waits for them up to 60 s: every game stops where that player stopped, and the others see « lost the connection: the game waits for them ». Back in time, the player gets everything they missed and the game goes on, with no reload. A player who leaves on purpose is not waited for.
+
+### Fixes
+
+- **Towns no longer drift apart next to the streets and tracks players build.** This was the main cause of « script:towns » differences and of the reloads that followed. Every street and track segment carries an age that the towns compare when they place houses. The street tool used to set it differently on the builder's game and on the others. In two savegames of the same session, taken during the same pause, 275 segments out of 1380 had another age. Every segment now gets the same age on every game, and the checks compare these ages, so any difference shows right at the build.
+- **A build that made one more object on one game is caught at once.** The checks now compare the ids every build gives its new streets and nodes. In a session on 2026-10-25, one game made one more object at a build, and it showed only 4 minutes later, in the vehicles. Now the games are reloaded right away, before towns and vehicles go apart.
+- **Towns' street building:** a small difference between two games no longer becomes a lasting one (the towns' street field is computed exactly for each point).
+- **Saving no longer changes the world** of the game that saves. The games of a session save at different moments (autosaves, a player saving by hand).
+- **Signals on track bridges and in tunnels** (issue #85) are replayed exactly as the signal tool built them. This removes the « TOWN STATS DIFFER » message and the reload after each one.
+- **The Mod Hub broken, or the game closing when it opened, on some PCs** (issue #83), even after MPFever was removed. MPFever's `winhttp.dll` passed on only the network functions the game itself uses. Windows uses the same file to check HTTPS certificates, and those checks failed. Every network function is now passed on (reproduced and checked).
+
+### Faster
+
+- **The simulation ran slower and slower during a session.** It kept the last 50 builds in full in its state (about 4.6 MB after two hours, and every game inherited it at a reload), and it read that state several times per step. Measured on the savegame of a 2-hour session, at x4 with two games on one PC: the simulation went from **x1.4 to x3.7**, and the frame rate from 31 to 65 fps for the player.
+- The files MPFever and the game exchange several times a second stay open. Each open of a file another program had just written waited about 9 ms for the antivirus.
+
+### Checked
+
+- **Desyncs:** new roads and upgrades built by both games, while the game ran and while it was paused, all in sync. The segments' ages were identical on both games (1184 of 1184).
+- **A real session replayed:** a real session from the host's own autosave, with its 36 actions, then 6 minutes at x4: in sync. Another session from its start, with 218 of its actions replayed at x4: in sync, both games alike. A host saving alone, three times, for 9 minutes at x4: in sync.
+- **Connection drops:** roads, upgrades and 5 minutes at x4, with the player's connection cut every 30 s. 8 returns, no reload, in sync.
+- **Steam, without a real friend:** a player joining through Steam's own connections on one PC, builds, then the host's whole game sent through them: in sync. A real Steam peer-to-peer connection of the game to its own account: 64 MB sent and received intact.
+
+**Not tested yet:** joining through Steam between two different Steam accounts on two PCs. If you try it, please report what you see.
+
+## 0.5.2
+
+**A fix for savegames that crashed the game at every load.**
+
+
+### Fix
+
+- **A savegame that crashed at every load** (issue #84). A savegame made during a session could keep a player's action that was never applied before the save. MPFever applied it as the world loaded, and a vehicle it sold crashed the game (« it != components.end() »), on every player's game, at every load. Such old actions are now dropped when a savegame loads, the same way on every game. The savegame of issue #84 loads and plays normally again, without anything else to do.
+
+### For developers
+
+- `build.bat` runs every test that needs no game before it makes the archives, and GitHub runs them for every push and pull request. A compiler warning stops the build.
+
+### Checked
+
+- The savegame of issue #84 on two games: with 0.5.1, both games crash at the load (the same entity as in the report); with 0.5.2, both drop the old action, and the world plays in sync.
+
+Thanks to torwi91-lab (Kex) for the report and the savegame!
+
+## 0.5.1
+
+**A new MPFever window, companies grow up, savegames travel light, and a big round of desync fixes.** MPFever has an icon in the game's bottom bar and a window with tabs, several players can share a company, companies can go bankrupt and be auctioned, tracks, stations and depots are open to the others by default (or private, or tolled), and a resynchronisation now sends only what changed in the savegame. This version also fixes the problems found in the long sessions of kingplay98 and theop.
+
+[Full notes](https://github.com/dkdknight/MPFever/releases/tag/0.5.1)
+
+## 0.4.5
+
+**Town streets that stay in sync, speed x2 and x3 back, faster joins.** This version fixes the resyncs that came after upgrading streets in towns and placing bus stops, found thanks to your reports and savegames.
+
+[Full notes](https://github.com/dkdknight/MPFever/releases/tag/0.4.5)
+
+## 0.4.4
+
+**« One company per player » is no longer experimental.** Every company now has its own Company window, colour, money gifts and a place in the ranking.
+
+[Full notes](https://github.com/dkdknight/MPFever/releases/tag/0.4.4)
+
+## 0.4.3
+
+Roads that replace existing road segments are now rebuilt exactly the same on every game.
+
+[Full notes](https://github.com/dkdknight/MPFever/releases/tag/0.4.3)
+
+## 0.4.1
+
+**Support for game build 40423.** On that build, MPFever 0.4.0 lost its synchronisation fixes and the games kept drifting apart.
+
+[Full notes](https://github.com/dkdknight/MPFever/releases/tag/0.4.1)
+
+## Older versions
+
+See the [releases page](https://github.com/dkdknight/MPFever/releases) and the full [CHANGELOG](https://github.com/dkdknight/MPFever/blob/main/docs/CHANGELOG.txt).
