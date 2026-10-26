@@ -2,7 +2,7 @@
 
 > MPFever is still in active development. You may meet bugs, reloads or a crash now and then: **back up the savegames you play with**, and please [report problems](Troubleshooting-and-Reports#reporting-a-problem).
 
-**Latest version: 0.5.6** · [Download](https://github.com/dkdknight/MPFever/releases/latest) · [Release notes](Release-Notes)
+**Latest version: 0.5.7** · [Download](https://github.com/dkdknight/MPFever/releases/latest) · [Release notes](Release-Notes)
 
 ## Start here
 
