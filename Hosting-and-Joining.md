@@ -54,10 +54,13 @@ You can also **join a game that is already running**: every game pauses, reloads
 
 ## Dedicated server
 
-A PC of its own can run the world for everybody, with nobody playing on it: download **`MPFever-<version>-server.zip`**, which adds `start-server.bat` and `SERVER.txt`.
+A PC of its own can run the world for everybody, with nobody playing on it: download **`MPFever-<version>-server.zip`**. Its folder is called `MPFever-Server`, and its **`MPFever.exe`** opens the server's window (`start-server.bat` does the same).
 
+- The window opens with the server stopped. Click **Start with display** (the game's window shows the world) or **Start without display** (the game runs hidden and silent and does not draw the world: far less work for the PC; a graphics card is still needed). Both run the same world and the same saves.
+- Tick **Start the server when MPFever opens** to have it start by itself, the way it was started last (off at first).
+- **Stop** saves the world and stops the server; the window stays open for a new start. Closing the window stops everything.
 - The world waits (paused) while nobody is connected, is saved every 10 minutes, and is started again after a crash.
-- It has a console (`say`, `save`, `pause`, `speed`, `kick`, `resync`, `restart`, `stop`...), a password, a maximum number of players and a message of the day.
+- It has a console (`start`, `start headless`, `say`, `save`, `pause`, `speed`, `kick`, `resync`, `restart`, `stop`, `exit`...), a password, a maximum number of players and a message of the day.
 - The server PC runs the full game with its own Steam account and copy of the game.
 
 Players join its address like they join a host. Setup and settings: see `SERVER.txt` in the server archive.

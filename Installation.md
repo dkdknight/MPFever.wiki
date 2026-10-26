@@ -22,7 +22,7 @@ MPFever updates itself:
 
 - At start, before the game starts, it asks GitHub for the newest release, installs it, and starts again. Your `mpfever_settings.txt` and logs are kept.
 - While you play, it checks every 30 minutes. A newer version found then is installed when you close the game.
-- A dedicated server updates once nobody is connected.
+- A dedicated server updates once nobody is connected, or at once while it is stopped. A server updated while it ran starts again the way it was running.
 
 To be asked first, write `autoupdate=ask` in `mpfever_settings.txt` (next to `MPFever.exe`). `autoupdate=0` turns the check off. Remember that **every player needs the same version**: a player on another version is refused, with a message saying which version the host runs.
 

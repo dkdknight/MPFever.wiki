@@ -1,5 +1,26 @@
 Every version, newest first. Downloads are on the [releases page](https://github.com/dkdknight/MPFever/releases). MPFever updates itself; every player needs the same version.
 
+## 0.5.8
+
+**The dedicated server can run without display, and it starts with a button.** Nothing changes for the players' games.
+
+### New
+
+- **Start with display or without display.** The server's window now opens with the server stopped and two buttons:
+  - **Start with display**: the game's window shows the world, as before.
+  - **Start without display**: the game runs hidden. It simulates the world and hosts the players exactly the same way, but its window is never shown, the world is not drawn and it makes no sound: far less work for the graphics card and the processor. A graphics card able to run the game is still needed.
+  - Both run the same world and the same saves: stop the server and start it the other way at any time.
+  - The console has `start` and `start headless` too.
+- **Start by itself, if you want.** The box **Start the server when MPFever opens** (off at first) starts the server as soon as `MPFever.exe` opens, the way it was started last.
+- **Stop without closing.** **Stop** (the button or the console) saves the world and stops the server; the window waits for a new start. Closing the window, or `exit`, stops everything as before.
+- **The server's archive is easier to tell apart.** Its folder is now called `MPFever-Server` (the players' one stays `MPFever`), and its `MPFever.exe` opens the server's window by itself, like `start-server.bat`.
+- A stopped server updates at once; a server updated while it ran starts again the way it was running.
+
+### For servers already set up
+
+- A server that updates itself from 0.5.7 keeps running with display, as before. To use the new way, stop it and click **Start without display**.
+- A folder already in place keeps its name: only new downloads get `MPFever-Server`.
+
 ## 0.5.7
 
 **Fewer reloads: signals and tracks are now rebuilt exactly as their builder made them, and two players building at the same place no longer split the games.**

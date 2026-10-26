@@ -2,7 +2,7 @@
 
 > MPFever is still in active development. You may meet bugs, reloads or a crash now and then: **back up the savegames you play with**, and please [report problems](Troubleshooting-and-Reports#reporting-a-problem).
 
-**Latest version: 0.5.7** · [Download](https://github.com/dkdknight/MPFever/releases/latest) · [Release notes](Release-Notes)
+**Latest version: 0.5.8** · [Download](https://github.com/dkdknight/MPFever/releases/latest) · [Release notes](Release-Notes)
 
 ## Start here
 
@@ -23,7 +23,7 @@
 - **The games stay identical.** Every 10 seconds they compare their state. Money differences are corrected at once. Any other lasting difference triggers an automatic **resynchronisation**: every game reloads the host's game, then play resumes.
 - **A short connection drop does not reload the game**: the host waits up to 60 seconds for the player to come back.
 - **In-game window and chat**: an icon in the bottom bar shows the sync state, and the MPFever window has the players, the chat, companies and settings.
-- **Dedicated server** (separate archive): a PC of its own runs the world for everybody.
+- **Dedicated server** (separate archive): a PC of its own runs the world for everybody, with the game's display or without it (far less work for the PC).
 - **Automatic updates**: MPFever updates itself from GitHub. Every player needs the same version.
 
 ## Limits
