@@ -16,6 +16,7 @@ Everybody starts `MPFever.exe` (see [Installation](Installation)). Transport Fev
 Any of these:
 
 - **Accept the host's Steam invitation**, or right-click the host in your Steam friends list and choose « Join game ». Transport Fever 3 and MPFever start by themselves if needed, and the multiplayer page opens by itself.
+- **Tab Public servers**: the dedicated servers open to everybody, with their players, world, company mode, a padlock when they ask for a password, and their message of the day. Click **Join** (with a password, the **Join a game** tab opens with the address filled in: type the password there). A server of another MPFever version is greyed out. The list reads itself again every 20 seconds, or at once with **Refresh**.
 - **Tab Join a game**: type the host's address (for example `89.12.34.56` or `89.12.34.56:28090`), then **Join**. A dedicated server may ask for a **Password**: type it before **Join**.
 
 In the lobby, wait for the host to start the game. The host's game is sent to you, with the progress on the page, and loads by itself. If you already have the host's savegame on your PC, nothing is downloaded.
@@ -39,6 +40,7 @@ You can also **join a game that is already running**: every game pauses, reloads
 
 - **Play normally.** Anybody can build, buy vehicles, create lines... A build appears on every game after a second or two: every game applies it at the same game time.
 - **Speed and pause**: use the game's own speed buttons. Every game always runs at the same speed.
+- **Responsive builds (experimental, host setting, off at first)**: in ⚙ Settings, the host can turn it on. Your builds then show at once on your game instead of after a second or two, so you can attach the next piece right away; the other games apply them at the same game time as before.
 - **The MPFever window**: an icon in the bottom bar, left of Earnings, opens it. It has the tabs **Session** (players, sync state, speed, Steam invites, Report a problem; the host also has **Resynchronise**), **Chat**, **Company** and **Rules** (one company per player only), and **Settings**.
 - **If the games differ**, MPFever corrects it by itself: money at once, anything else with a resynchronisation. See [Troubleshooting and Reports](Troubleshooting-and-Reports#resynchronisations).
 - **Connection drop**: if a player's connection drops for a moment, the host waits for them up to 60 seconds. The other players see « lost the connection: the game waits for them ». Back in time, the player catches up and the game goes on with no reload. After 60 seconds, the player joins again as a new join.
@@ -61,6 +63,7 @@ A PC of its own can run the world for everybody, with nobody playing on it: down
 - **Stop** saves the world and stops the server; the window stays open for a new start. Closing the window stops everything.
 - The world waits (paused) while nobody is connected, is saved every 10 minutes, and is started again after a crash.
 - It has a console (`start`, `start headless`, `say`, `save`, `pause`, `speed`, `kick`, `resync`, `restart`, `stop`, `exit`...), a password, a maximum number of players and a message of the day.
+- **Public server list**: while its world runs, the server shows in the **Public servers** tab of every player's multiplayer page (its name, players, world, company mode, password or not, message of the day). It is on at first: `public=false` in `mpfever_server.properties` keeps the server out of the list. `public-address=` gives the address players should use (a domain name), else the list uses the server's public IP address.
 - The server PC runs the full game with its own Steam account and copy of the game.
 
-Players join its address like they join a host. Setup and settings: see `SERVER.txt` in the server archive.
+Players join it from the Public servers tab, or by its address like they join a host. Setup and settings: see `SERVER.txt` in the server archive.

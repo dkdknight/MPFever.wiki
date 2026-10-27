@@ -1,5 +1,33 @@
 Every version, newest first. Downloads are on the [releases page](https://github.com/dkdknight/MPFever/releases). MPFever updates itself; every player needs the same version.
 
+## 0.5.9
+
+**A public list of dedicated servers, builds that show at once at every speed (experimental), and fixes for the dedicated server's window.**
+
+### Fixes
+
+- **Dedicated server: the window of a stopped server showed an empty card**, without the « Start with display » and « Start without display » buttons and the automatic start box (0.5.8). Only the console's `start` could start it. The card now shows them.
+- **Dedicated server: with « Start the server when MPFever opens » ticked, « stop » started the server again at once.** After a stop, the window now waits for a new start.
+- **Nothing could be built** after MPFever was disabled in the game's mod list while a lobby was open, then a savegame loaded. Builds are no longer held forever when MPFever's script is not running.
+- **One company per player: two players changing the same place within about two seconds** led to a reload. The build made second is now left out on every game, and the chat tells its player to make it again.
+- **Dedicated server without display: the world's savegame picture was black.** The picture of before is kept.
+- **A false « slight drift (buildIds) »** at 2x and 4x when two builds came a few steps apart.
+
+### New
+
+- **Public server list.** Dedicated servers now appear in the new **Public servers** tab of the multiplayer page, with their players, world, company mode, password and message of the day; players join them in one click. A server is listed by default: `public=false` in its `mpfever_server.properties` keeps it out.
+- **Responsive builds now at every speed** (host setting, experimental, off at first): your builds show at once on your game instead of waiting for the other games, so you can attach the next piece right away. It was limited to 1x since 0.3.12 because towns drifted at 2x and 4x; that came from a cause fixed in 0.5.3. Checked: streets through towns at 4x and 2x, in sync, with the same entities on every game.
+
+### Checked
+
+- **Dedicated server without display**, 2 h 53 at 4x with a player: 171 checks identical, one drift of towns and vehicles (no build involved) repaired by itself in 23 s, 17 autosaves of about 4 s, no error. The server's game used half the graphics card of the player's game.
+- **A player joining a server without display** from the Public servers tab: in sync.
+- **A host game without display**: builds, paused actions in turns, a player cut every 30 s, a resynchronisation: all in sync.
+
+### Known issues
+
+- With two or more players, the games still stop for about a second at every build of another player. Responsive builds remove the wait for the builder only.
+
 ## 0.5.8
 
 **The dedicated server can run without display, and it starts with a button.** Nothing changes for the players' games.
